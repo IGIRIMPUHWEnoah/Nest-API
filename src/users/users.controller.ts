@@ -1,5 +1,7 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query ,ValidationPipe} from '@nestjs/common';
 import { UsersService } from './users.service';
+import { CreateUserDto } from './dto/create-user.dto';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 @Controller('users')
 export class UsersController {
@@ -20,7 +22,7 @@ findOne(@Param('id',ParseIntPipe)id:number){
 
 @Post()
 
-create(@Body()user:{name:string,email:string,role:'INTERN'|'ENGINEER'|'ADMIN'}){
+create(@Body(ValidationPipe)user:CreateUserDto){
 
     return this.userService.create(user);
 }
@@ -28,9 +30,9 @@ create(@Body()user:{name:string,email:string,role:'INTERN'|'ENGINEER'|'ADMIN'}){
 
 @Patch(':id')
 
-update(@Param('id') id:string,@Body() userUpdate:{name:string,email:string,role:'INTERN'|'ENGINEER'|'ADMIN'}){
+update(@Param('id',ParseIntPipe) id:number,@Body(ValidationPipe) userUpdate:UpdateUserDto){
 
-    return this.userService.update(+id,userUpdate)
+    return this.userService.update(id,userUpdate)
 
 }
 
