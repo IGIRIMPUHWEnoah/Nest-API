@@ -20,7 +20,7 @@ datasource db {
 model Employee {
 
 id Int @id @default(autoincrement())
-name  Int @unique
+name  String
 email String @unique
 role  Role
 createdAt DateTime @default(now())
